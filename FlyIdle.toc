@@ -1,0 +1,22 @@
+## Interface: 16001
+## Title: FlyIdle
+## Notes: A paper-theatre flight timer and mini-games for taxi flights.
+## Notes-frFR: Un chrono de vol en théâtre de papier et des mini-jeux pendant les vols taxi.
+## Notes-deDE: Ein Flugtimer als Papiertheater und Minispiele für Greifenflüge.
+## Notes-esES: Un temporizador de vuelo en teatro de papel y minijuegos para los vuelos.
+## Notes-esMX: Un temporizador de vuelo en teatro de papel y minijuegos para los vuelos.
+## Author: Romain
+## Version: 0.1.0
+## SavedVariables: FlyIdleDB
+## X-License: GPL-3.0-or-later
+## IconTexture: Interface\Icons\Ability_Mount_Raptor
+## AddonCompartmentFunc: FlyIdle_OnAddonCompartmentClick
+
+Locale.lua
+Core.lua
+DefaultTimes.lua
+Flight.lua
+Anim.lua
+Game.lua
+Options.lua
+Social.lua
