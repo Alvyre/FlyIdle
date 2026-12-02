@@ -49,9 +49,9 @@ local KINDS = { "small", "small", "wide", "tall", "air", "airHigh" }
 local BIOMES = {
 	forest = { small = "game_bramble",  tall = "game_stump",     air = "game_bat",     sky = { 0.47, 0.67, 0.82 }, ground = { 0.47, 0.35, 0.20 } },
 	desert = { small = "game_bones",    tall = "game_cactus",    air = "game_vulture", sky = { 0.90, 0.67, 0.43 }, ground = { 0.78, 0.63, 0.39 } },
-	snow   = { small = "game_icerock",  tall = "game_stump",     air = "game_bat",     sky = { 0.59, 0.71, 0.86 }, ground = { 0.92, 0.94, 0.97 } },
-	jungle = { small = "game_bramble",  tall = "game_totem",     air = "game_bat",     sky = { 0.43, 0.67, 0.63 }, ground = { 0.43, 0.31, 0.20 } },
-	plague = { small = "game_bramble",  tall = "game_tombstone", air = "game_bat",     sky = { 0.35, 0.39, 0.31 }, ground = { 0.35, 0.31, 0.24 } },
+	snow   = { small = "game_icerock",  tall = "game_stump",     air = "game_owl",     sky = { 0.59, 0.71, 0.86 }, ground = { 0.92, 0.94, 0.97 } },
+	jungle = { small = "game_bramble",  tall = "game_totem",     air = "game_parrot",  sky = { 0.43, 0.67, 0.63 }, ground = { 0.43, 0.31, 0.20 } },
+	plague = { small = "game_bramble",  tall = "game_tombstone", air = "game_crow",    sky = { 0.35, 0.39, 0.31 }, ground = { 0.35, 0.31, 0.24 } },
 }
 -- Classic uiMapID -> biome (CHECK IN GAME). Missing zones get the forest.
 local ZONE_BIOME = {

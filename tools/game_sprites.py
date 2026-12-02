@@ -164,6 +164,48 @@ def vulture(d):  # vulture (desert)
     eye(d, 86, 51, r=1)
 
 
+def owl(d):  # snowy owl (snow), faces left
+    WH, GR = (240, 242, 248, 255), (150, 160, 180, 255)
+    d.polygon(s((60, 58), (98, 30), (118, 40), (104, 50), (116, 56), (80, 72)), fill=WH, outline=O, width=S * 2)
+    for x in (92, 102, 110):
+        d.line(s((x, 40), (x - 6, 50)), fill=GR, width=S * 2)
+    d.ellipse(box(38, 48, 80, 84), fill=WH, outline=O, width=S * 2)
+    for x, y in ((52, 66), (62, 72), (56, 76), (68, 64)):
+        d.polygon(s((x, y), (x + 3, y + 3), (x + 6, y)), fill=GR)
+    d.polygon(s((66, 62), (40, 30), (28, 36), (38, 48), (30, 54), (56, 76)), fill=WH, outline=O, width=S * 2)
+    d.ellipse(box(26, 38, 58, 66), fill=WH, outline=O, width=S * 2)
+    eye(d, 36, 50, r=3, iris=(240, 190, 40, 255)); eye(d, 48, 50, r=3, iris=(240, 190, 40, 255))
+    d.ellipse(box(35, 49, 38, 52), fill=CL); d.ellipse(box(47, 49, 50, 52), fill=CL)
+    d.polygon(s((40, 54), (44, 54), (42, 60)), fill=(60, 50, 40, 255))
+
+
+def parrot(d):  # jungle parrot, faces left
+    RD, YE, BL = (220, 40, 40, 255), (250, 200, 40, 255), (40, 110, 220, 255)
+    d.polygon(s((82, 66), (118, 76), (122, 84), (112, 82), (116, 90), (80, 76)), fill=BL, outline=O, width=S * 2)
+    d.polygon(s((62, 58), (96, 28), (112, 34), (100, 44), (110, 48), (78, 68)), fill=YE, outline=O, width=S * 2)
+    d.line(s((98, 34), (86, 52)), fill=BL, width=S * 3)
+    d.ellipse(box(42, 52, 88, 80), fill=RD, outline=O, width=S * 2)
+    d.polygon(s((70, 66), (50, 34), (40, 40), (48, 50), (42, 56), (60, 78)), fill=YE, outline=O, width=S * 2)
+    d.line(s((50, 42), (62, 68)), fill=BL, width=S * 3)
+    d.ellipse(box(28, 42, 58, 68), fill=RD, outline=O, width=S * 2)
+    d.ellipse(box(34, 48, 46, 58), fill=(250, 250, 240, 255))
+    eye(d, 40, 53, r=2)
+    d.chord(box(16, 50, 36, 66), 90, 270, fill=(60, 50, 44, 255), outline=O, width=S)
+
+
+def crow(d):  # plague crow, faces left
+    BK, PU = (40, 36, 46, 255), (90, 70, 110, 255)
+    d.polygon(s((84, 64), (120, 60), (124, 70), (116, 68), (118, 76), (84, 74)), fill=BK, outline=O, width=S * 2)
+    d.polygon(s((62, 58), (90, 26), (104, 30), (96, 40), (108, 42), (98, 50), (78, 68)), fill=BK, outline=O, width=S * 2)
+    for x in (88, 96):
+        d.line(s((x, 36), (x - 8, 52)), fill=PU, width=S * 2)
+    d.ellipse(box(42, 52, 90, 78), fill=BK, outline=O, width=S * 2)
+    d.polygon(s((72, 64), (52, 34), (42, 40), (50, 50), (44, 56), (62, 78)), fill=PU, outline=O, width=S * 2)
+    d.ellipse(box(26, 44, 54, 68), fill=BK, outline=O, width=S * 2)
+    eye(d, 36, 52, r=2, iris=(150, 230, 80, 255))
+    d.polygon(s((28, 54), (8, 60), (28, 62)), fill=(110, 110, 100, 255), outline=O, width=S)
+
+
 # ---------------------------------------------------------------- backgrounds
 BIOMES = {
     # high sky, low sky, far hill, near hill, ground, silhouette drawing
@@ -302,13 +344,17 @@ def tauren_duck(d):
 SPRITES = {"game_raptor1": raptor1, "game_raptor2": raptor2, "game_raptor_duck": raptor_duck,
            "game_bramble": bramble, "game_stump": stump, "game_cactus": cactus, "game_bones": bones,
            "game_tombstone": tombstone, "game_icerock": icerock, "game_totem": totem,
-           "game_bat": bat, "game_vulture": vulture,
+           "game_bat": bat, "game_vulture": vulture, "game_owl": owl, "game_parrot": parrot, "game_crow": crow,
            "game_tauren1": tauren1, "game_tauren2": tauren2, "game_tauren_duck": tauren_duck}
+
+FACE_RIGHT = {"game_vulture"}   # drawn facing right
 
 if __name__ == "__main__":
     out_png = sys.argv[1] if len(sys.argv) > 1 else None
     for name, fn in SPRITES.items():
         img = cutout(fn)
+        if name in FACE_RIGHT:   # flyers come from the right: turn them toward the runner
+            img = img.transpose(Image.FLIP_LEFT_RIGHT)
         save_tga(img, os.path.join(MEDIA, f"{name}.tga"))
         if out_png: img.save(os.path.join(out_png, f"{name}.png"))
     for b in BIOMES:
