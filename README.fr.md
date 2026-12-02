@@ -34,7 +34,7 @@ sous les chauves-souris, Échap pour fermer. Un clic dans le terrain saute aussi
 - `Options.lua` : page d'options, bouton de la minimap, intégration au mode Édition.
 - `Social.lua` : records partagés avec la guilde et les amis, et classement.
 - `Game.lua` : le mini-jeu "Raptor Run". Son décor suit la zone de destination (forêt, désert, neige, jungle, peste), avec des obstacles propres à chaque décor. Sprites et décors : `tools/game_sprites.py`.
-- `Media/*.tga` : figurines en 128x128, dessinées par les scripts de `tools/` : `duo2.py` et `duo3.py` (paysan, voleur de bougie, mouton, mage et ses sorts, jambe), `kodo2.py`, et `characters_v2.py` pour les figurines redessinées d'après les modèles du jeu (Hemet, raptor, Lardeur, kobold, murloc aux jambes resserrées, Nat Pagle, dragonnet, sanglier, gobelin, réprouvé, tauren, gnome, péon, grunt, nain, ours, loup, Leeroy). `zones_a.py` et `zones_b.py` dessinent les 26 figurines des scènes de zone. `cutout.py` transforme une image quelconque en figurine de papier.
+- `Media/*.tga` : figurines en 128x128, dessinées par les scripts de `tools/` : `duo2.py` et `duo3.py` (paysan, voleur de bougie, mouton, mage et ses sorts, jambe), `kodo2.py`, et `characters_v2.py` pour les figurines redessinées d'après les modèles du jeu (Hemet, raptor, Lardeur, kobold, murloc aux jambes resserrées, Nat Pagle, dragonnet, sanglier, gobelin, réprouvé, tauren, gnome, péon, grunt, nain, ours, loup, Leeroy). `zones_a.py` et `zones_b.py` dessinent les 26 figurines des scènes de zone. `cutout.py` transforme une image quelconque en figurine de papier, et `plank.py` dessine la planche en bois.
 
 ## Scènes
 

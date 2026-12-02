@@ -34,7 +34,7 @@ Escape to close. Clicking the field jumps too.
 - `Options.lua`: options page, minimap button, Edit Mode integration.
 - `Social.lua`: best scores shared with the guild and friends, and the leaderboard.
 - `Game.lua`: the "Raptor Run" mini-game. Its background follows the destination zone (forest, desert, snow, jungle, plague), with obstacles specific to each biome. Sprites and backgrounds: `tools/game_sprites.py`.
-- `Media/*.tga`: 128x128 figurines, drawn by the scripts in `tools/`: `duo2.py` and `duo3.py` (peasant, candle thief, sheep, mage and spells, leg), `kodo2.py`, and `characters_v2.py` for the figurines redrawn after the game models (Hemet, raptor, Fatfang, kobold, murloc, Nat Pagle, whelp, boar, goblin, forsaken, tauren, gnome, peon, grunt, dwarf, bear, wolf, Leeroy). `zones_a.py` and `zones_b.py` draw the 26 zone-scene figurines. `cutout.py` turns any picture into a paper figurine.
+- `Media/*.tga`: 128x128 figurines, drawn by the scripts in `tools/`: `duo2.py` and `duo3.py` (peasant, candle thief, sheep, mage and spells, leg), `kodo2.py`, and `characters_v2.py` for the figurines redrawn after the game models (Hemet, raptor, Fatfang, kobold, murloc, Nat Pagle, whelp, boar, goblin, forsaken, tauren, gnome, peon, grunt, dwarf, bear, wolf, Leeroy). `zones_a.py` and `zones_b.py` draw the 26 zone-scene figurines. `cutout.py` turns any picture into a paper figurine, and `plank.py` draws the wooden plank.
 
 ## Scenes
 

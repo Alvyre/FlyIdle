@@ -17,7 +17,7 @@ NS.Anim = Anim
 local MEDIA = "Interface\\AddOns\\FlyIdle\\Media\\"
 
 local W, H = 340, 130
-local BOARD_H = 22                   -- wooden plank: the "floor" hiding the bottom of the sticks
+local BOARD_H = 14                   -- wooden plank: the "floor" hiding the bottom of the sticks
 local BOARD_INSET = 12               -- the plank is a bit narrower than the scene
 local ACTOR = 64                     -- figurine display size
 local STICK_W, STICK_H = 3, 40
@@ -184,20 +184,19 @@ local function Create()
 	local shadow = Rect(front, "BACKGROUND", 0, 0, 0, 0, 0.35)
 	shadow:SetPoint("TOPLEFT", 2, -3)
 	shadow:SetPoint("BOTTOMRIGHT", 2, -3)
-	local board = Rect(front, "ARTWORK", 0, 0.42, 0.27, 0.13)
+	-- Wooden plank drawn by tools/plank.py (grain, two boards, nails)
+	local board = front:CreateTexture(nil, "ARTWORK")
+	board:SetTexture(MEDIA .. "plank")
 	board:SetAllPoints()
-	local lip = Rect(front, "ARTWORK", 1, 0.62, 0.43, 0.22)
-	lip:SetPoint("TOPLEFT")
-	lip:SetPoint("TOPRIGHT")
-	lip:SetHeight(3)
-	-- Progress bar painted on the plank
 	-- Progress bar styled after the game's cast bar (client textures, read at runtime),
-	-- hanging under the plank, with the remaining time written inside.
-	local BAR_W = 220
-	local k = BAR_W / 195                          -- the original border is drawn for 195 px
+	-- hanging under the plank, with the remaining time written inside. It spans the plank:
+	-- the border is cut in three (end caps kept, middle stretched) so it can grow wider.
+	local BAR_H = 15
+	local BAR_W = W - 2 * BOARD_INSET - 24         -- the border caps stick out about 12 px per side
+	local k = BAR_H / 13                           -- the original border is drawn for a 195x13 bar
 	local bar = CreateFrame("StatusBar", nil, front)
-	bar:SetSize(BAR_W, math.floor(13 * k + 0.5))
-	bar:SetPoint("TOP", front, "BOTTOM", -26, -8)
+	bar:SetSize(BAR_W, BAR_H)
+	bar:SetPoint("TOP", front, "BOTTOM", 0, -10)
 	bar:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
 	bar:SetStatusBarColor(1, 0.7, 0)
 	bar:SetMinMaxValues(0, 1)
@@ -205,10 +204,22 @@ local function Create()
 	local barBg = bar:CreateTexture(nil, "BACKGROUND")
 	barBg:SetAllPoints()
 	barBg:SetColorTexture(0, 0, 0, 0.5)
-	local border = bar:CreateTexture(nil, "OVERLAY", nil, 0)
-	border:SetTexture("Interface\\CastingBar\\UI-CastingBar-Border")
-	border:SetSize(256 * k, 64 * k)
-	border:SetPoint("TOP", bar, "TOP", 0, 28 * k)
+	-- Border texture: 256x64, the bar sits at x 30.5-225.5, 28 px from the top.
+	local CAP = 40
+	local function BorderPiece(left, right)
+		local t = bar:CreateTexture(nil, "OVERLAY", nil, 0)
+		t:SetTexture("Interface\\CastingBar\\UI-CastingBar-Border")
+		t:SetTexCoord(left / 256, right / 256, 0, 1)
+		t:SetHeight(64 * k)
+		return t
+	end
+	local capL, mid, capR = BorderPiece(0, CAP), BorderPiece(CAP, 256 - CAP), BorderPiece(256 - CAP, 256)
+	capL:SetWidth(CAP * k)
+	capL:SetPoint("TOPLEFT", bar, "TOPLEFT", -30.5 * k, 28 * k)
+	capR:SetWidth(CAP * k)
+	capR:SetPoint("TOPRIGHT", bar, "TOPRIGHT", 30.5 * k, 28 * k)
+	mid:SetPoint("TOPLEFT", capL, "TOPRIGHT")
+	mid:SetPoint("TOPRIGHT", capR, "TOPLEFT")
 	bar.spark = bar:CreateTexture(nil, "OVERLAY", nil, 1)
 	bar.spark:SetTexture("Interface\\CastingBar\\UI-CastingBar-Spark")
 	bar.spark:SetBlendMode("ADD")
@@ -219,10 +230,10 @@ local function Create()
 	f.time:SetDrawLayer("OVERLAY", 7)
 	f.time:SetPoint("CENTER", bar, "CENTER", 0, 1)
 
-	-- Small "Play" button right of the bar
+	-- Small "Play" button on the line below the bar
 	f.play = CreateFrame("Button", nil, front, "UIPanelButtonTemplate")
-	f.play:SetSize(52, 18)
-	f.play:SetPoint("LEFT", bar, "RIGHT", 12, 0)
+	f.play:SetSize(64, 20)
+	f.play:SetPoint("TOP", bar, "BOTTOM", 0, -8)
 	f.play:SetText(L.PLAY)
 	f.play:SetScript("OnClick", function() NS.Game:Toggle() end)
 
