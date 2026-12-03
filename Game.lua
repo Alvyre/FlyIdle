@@ -44,6 +44,7 @@ local SHAPES = {
 	airHigh = { size = 34, w = 24, h = 16, y = 60, minScore = 150 },
 }
 local KINDS = { "small", "small", "wide", "tall", "air", "airHigh" }
+local WHELP_CHANCE = 0.3              -- share of flyers that are dragon whelps
 
 -- Biomes: one per broad zone type, with its own obstacles.
 local BIOMES = {
@@ -112,7 +113,11 @@ local function Spawn()
 		kind = KINDS[math.random(#KINDS)]
 	until not SHAPES[kind].minScore or Score() >= SHAPES[kind].minScore
 	local def = SHAPES[kind]
-	local sprite = (kind == "air" or kind == "airHigh") and biome.air or (kind == "tall" and biome.tall or biome.small)
+	local sprite = kind == "tall" and biome.tall or biome.small
+	if kind == "air" or kind == "airHigh" then
+		-- Dragon whelps can show up anywhere, in place of the biome's flyer
+		sprite = math.random() < WHELP_CHANCE and "game_whelp" or biome.air
+	end
 	local o = table.remove(pool) or { tex = field:CreateTexture(nil, "ARTWORK") }
 	o.def, o.x = def, W
 	o.tex:SetTexture(MEDIA .. sprite)

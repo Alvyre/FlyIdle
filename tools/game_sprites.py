@@ -206,6 +206,23 @@ def crow(d):  # plague crow, faces left
     d.polygon(s((28, 54), (8, 60), (28, 62)), fill=(110, 110, 100, 255), outline=O, width=S)
 
 
+def whelp(d):  # black dragon whelp (any biome), faces left
+    BK, BE, HO = (44, 36, 40, 255), (220, 140, 60, 255), (230, 220, 190, 255)
+    d.polygon(s((86, 66), (112, 62), (124, 54), (120, 68), (110, 72), (88, 76)), fill=BK, outline=O, width=S * 2)
+    d.polygon(s((120, 56), (126, 50), (124, 60)), fill=BE)
+    d.polygon(s((66, 58), (84, 22), (96, 30), (104, 20), (108, 34), (118, 32), (100, 56), (82, 66)), fill=BE, outline=O, width=S * 2)
+    d.line(s((84, 24), (82, 62)), fill=BK, width=S * 2); d.line(s((104, 22), (90, 60)), fill=BK, width=S * 2)
+    d.ellipse(box(44, 52, 92, 80), fill=BK, outline=O, width=S * 2)
+    d.ellipse(box(52, 64, 84, 80), fill=BE)
+    d.polygon(s((58, 58), (40, 28), (30, 32), (34, 44), (22, 46), (46, 70)), fill=BE, outline=O, width=S * 2)
+    d.line(s((40, 30), (52, 62)), fill=BK, width=S * 2)
+    d.polygon(s((50, 56), (34, 44), (18, 48), (10, 58), (22, 66), (44, 68)), fill=BK, outline=O, width=S * 2)
+    d.polygon(s((14, 60), (4, 62), (14, 66)), fill=(240, 120, 40, 255))
+    d.polygon(s((34, 46), (40, 34), (44, 48)), fill=HO, outline=O, width=S)
+    d.polygon(s((42, 50), (52, 40), (50, 54)), fill=HO, outline=O, width=S)
+    eye(d, 26, 54, r=2, iris=(250, 200, 40, 255))
+
+
 # ---------------------------------------------------------------- backgrounds
 BIOMES = {
     # high sky, low sky, far hill, near hill, ground, silhouette drawing
@@ -344,7 +361,7 @@ def tauren_duck(d):
 SPRITES = {"game_raptor1": raptor1, "game_raptor2": raptor2, "game_raptor_duck": raptor_duck,
            "game_bramble": bramble, "game_stump": stump, "game_cactus": cactus, "game_bones": bones,
            "game_tombstone": tombstone, "game_icerock": icerock, "game_totem": totem,
-           "game_bat": bat, "game_vulture": vulture, "game_owl": owl, "game_parrot": parrot, "game_crow": crow,
+           "game_bat": bat, "game_vulture": vulture, "game_owl": owl, "game_parrot": parrot, "game_crow": crow, "game_whelp": whelp,
            "game_tauren1": tauren1, "game_tauren2": tauren2, "game_tauren_duck": tauren_duck}
 
 FACE_RIGHT = {"game_vulture"}   # drawn facing right
