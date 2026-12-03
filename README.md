@@ -14,7 +14,7 @@ folder: keep it or delete it.
 
 | Command | Effect |
 |---|---|
-| `/flyidle test [scene]` | 75 s fake flight. Scenes: `hemet`, `leeroy`, `hogger`, `candle`, `murloc`, `sheep`, `peon`, `gnome`, `tauren`, `leg`, `dwarf`, `mage`, plus the 22 zone scenes listed below |
+| `/flyidle test [scene]` | 75 s fake flight. Scenes: `hemet`, `leeroy`, `hogger`, `candle`, `murloc`, `sheep`, `peon`, `gnome`, `tauren`, `leg`, `dwarf`, `mage`, plus the zone scenes listed below |
 | `/flyidle stop` | stops the fake flight |
 | `/flyidle game` | opens or closes the mini-game (`jeu`, `spiel` and `juego` work too) |
 | `/flyidle debug` | prints the estimate and the real time of each flight in the chat |
@@ -34,7 +34,7 @@ Escape to close. Clicking the field jumps too.
 - `Options.lua`: options page, minimap button, Edit Mode integration.
 - `Social.lua`: best scores shared with the guild and friends, and the leaderboard.
 - `Game.lua`: the "Raptor Run" mini-game. Its background follows the destination zone (forest, desert, snow, jungle, plague), with obstacles specific to each biome. Sprites and backgrounds: `tools/game_sprites.py`.
-- `Media/*.tga`: 128x128 figurines, drawn by the scripts in `tools/`: `duo2.py` and `duo3.py` (peasant, candle thief, sheep, mage and spells, leg), `kodo2.py`, and `characters_v2.py` for the figurines redrawn after the game models (Hemet, raptor, Fatfang, kobold, murloc, Nat Pagle, whelp, boar, goblin, forsaken, tauren, gnome, peon, grunt, dwarf, bear, wolf, Leeroy). `zones_a.py` and `zones_b.py` draw the 26 zone-scene figurines. `cutout.py` turns any picture into a paper figurine, and `plank.py` draws the wooden plank.
+- `Media/*.tga`: 128x128 figurines, drawn by the scripts in `tools/`: `duo2.py` and `duo3.py` (peasant, candle thief, sheep, mage and spells, leg), `kodo2.py`, and `characters_v2.py` for the figurines redrawn after the game models (Hemet, raptor, Fatfang, kobold, murloc, Nat Pagle, whelp, boar, goblin, forsaken, tauren, gnome, peon, grunt, dwarf, bear, wolf, Leeroy). `zones_a.py`, `zones_b.py`, `zones_c.py`, `zones_d.py` and `zones_e.py` draw the zone-scene figurines, and `stick_reach.py` measures how high each stick must go (the `STICK_REACH` table in `Anim.lua`). `cutout.py` turns any picture into a paper figurine, and `plank.py` draws the wooden plank.
 
 ## Scenes
 
@@ -55,7 +55,6 @@ Zone scenes (key for `/flyidle test`):
 | Blasted Lands | a Legion infernal chases a guard | `infernal` |
 | Stranglethorn Vale | Mandokir on his raptor (Zul'Gurub) | `mandokir` |
 | Western and Eastern Plaguelands | two ghouls chase a peasant | `ghoul` |
-| The Barrens | Mankrik asks if anyone has seen his wife | `mankrik` |
 | Thousand Needles | Mirage Raceway, gnome against goblin | `race` |
 | Un'Goro Crater | a devilsaur hunts Hemet | `devilsaur` |
 | Ashenvale | a sentinel chases a lumberjack peon | `sentinel` |
@@ -64,8 +63,45 @@ Zone scenes (key for `/flyidle test`):
 | Silithus | a silithid chases a druid | `silithid` |
 | Felwood | a satyr chases a furbolg | `satyr` |
 | Winterspring | a frostsaber chases an Everlook goblin | `frostsaber` |
-| Teldrassil, Darnassus | two spiders chase an elf | `spiders` |
-| Orgrimmar | an angry auction house customer chases a goblin | `auction` |
+| Teldrassil, Darnassus | two spiders chase a druid, who shifts to cat form halfway | `spiders` |
+| Redridge Mountains | a Blackrock orc chases a guard | `blackrock` |
+| Duskwood | a Night Watch volunteer with a torch hunts a ghoul | `watchman` |
+| Stormwind | a guard chases two Stockade escapees | `stockade` |
+| Dun Morogh, Ironforge | a broken, smoking mechanostrider chases its gnome | `mechastrider` |
+| Wetlands | two black whelps chase a Dragonmaw orc | `dragonmaw` |
+| Wetlands | a fen creeper chases a dwarf | `fencreeper` |
+| Hillsbrad Foothills | a bear and a spider chase a traveler | `hillsbrad` |
+| Alterac Mountains | two Dalaran mages run after an enchanted broom that keeps sweeping | `broom` |
+| Tirisfal, Silverpine, Undercity | two worgen chase a traveler | `worgen` |
+| The Hinterlands | a troll chases a dwarf | `vilebranch` |
+| The Hinterlands | an Emerald Dream dragon chases a druid | `emerald` |
+| Burning Steppes, Searing Gorge | a Dark Iron dwarf chases a dwarf | `darkiron` |
+| Burning Steppes, Searing Gorge | Deathwing chases a Blackrock orc | `deathwing` |
+| Blasted Lands | two fel orcs and an infernal come out of the Dark Portal and chase a guard | `darkportal` |
+| Plaguelands | Naxxramas floats over its army: a ghoul, a skeleton and an abomination | `naxxramas` |
+| Plaguelands | Baron Rivendare chases a Scarlet crusader | `baron` |
+| Plaguelands | Kel'Thuzad runs after Mr. Bigglesworth, sweating | `kelthuzad` |
+| Plaguelands | an Argent Dawn crusader hunts two ghouls | `argent` |
+| Arathi Highlands | an ogre and an orc chase a Stromgarde soldier | `arathi` |
+| Swamp of Sorrows | a Sunken Temple dragonkin chases a Lost One | `sunken` |
+| Durotar | a late peon runs after the zeppelin | `zeppelin` |
+| Orgrimmar | a Darkspear troll chases a boar | `darkspear` |
+| Mulgore, Thunder Bluff | a tauren runs with a big totem | `totem` |
+| Desolace | a centaur chases a traveler | `centaur` |
+| The Barrens | Razorfen Kraul: two quilboar chase a peon | `kraul` |
+| The Barrens | Razorfen Downs: an undead quilboar chases a quilboar | `downs` |
+| The Barrens | Wailing Caverns: two Druids of the Fang chase a traveler and turn into serpents on the way | `fang` |
+| Dustwallow Marsh | a spider chases a traveler (Nat Pagle and the fish thief: `murloc` scene) | `marshspider` |
+| Ashenvale | a Horde shredder chases a sentinel | `hordemecha` |
+| Stonetalon Mountains | a tauren chases a shredder | `stonetalon` |
+| Feralas | King Gordok chases an adventurer running off with the tribute chest | `gordok` |
+| Tanaris | Gahz'rilla chases two Sandfury trolls | `gahzrilla` |
+| Tanaris | a bronze and a chromatic whelp chase a goblin (Caverns of Time) | `caverns` |
+| Winterspring | a Winterfall furbolg chases a goblin | `winterfall` |
+| Azshara | a naga chases a goblin | `naga` |
+| Moonglade | a moonkin and a treant follow Cenarius | `cenarius` |
+| Moonglade | two treants walk behind a druid | `treants` |
+| Rives claires | two horse riders race | `riders` |
 
 ## Options and windows
 

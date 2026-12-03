@@ -222,10 +222,10 @@ FIGURES = {"hunter": hunter, "raptor": raptor, "hogger": hogger, "kobold": kobol
 
 # ---- Lot 2 ----
 
-def whelp(d):
+def whelp(d, BK=(44, 36, 40, 255), BE=(222, 160, 80, 255), MEM=(200, 120, 50, 255)):
     # Rookery whelp (Blackrock Spire): black back and head, tawny-orange belly
-    # and wing membranes, small horns, long thin tail.
-    BK = (44, 36, 40, 255); BE = (222, 160, 80, 255); MEM = (200, 120, 50, 255); CL = (240, 232, 210, 255)
+    # and wing membranes, small horns, long thin tail. Other colors give other flights.
+    CL = (240, 232, 210, 255)
     # far wing
     d.polygon(s((54, 50), (40, 14), (34, 30), (22, 22), (24, 42), (12, 42), (36, 60)), fill=MEM, outline=O, width=S * 2)
     d.line(s((54, 50), (40, 14)), fill=BK, width=S * 3)

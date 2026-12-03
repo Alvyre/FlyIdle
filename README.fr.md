@@ -14,7 +14,7 @@ ne sert pas au jeu : tu peux le laisser ou l'enlever.
 
 | Commande | Effet |
 |---|---|
-| `/flyidle test [scène]` | faux vol de 75 s. Scènes : `hemet`, `leeroy`, `hogger`, `candle`, `murloc`, `sheep`, `peon`, `gnome`, `tauren`, `leg`, `dwarf`, `mage`, plus les 22 scènes de zone listées plus bas |
+| `/flyidle test [scène]` | faux vol de 75 s. Scènes : `hemet`, `leeroy`, `hogger`, `candle`, `murloc`, `sheep`, `peon`, `gnome`, `tauren`, `leg`, `dwarf`, `mage`, plus les scènes de zone listées plus bas |
 | `/flyidle stop` | arrête le faux vol |
 | `/flyidle jeu` | ouvre ou ferme le mini-jeu (`game`, `spiel` et `juego` marchent aussi) |
 | `/flyidle debug` | affiche dans le chat l'estimation et le temps réel de chaque vol |
@@ -34,7 +34,7 @@ sous les chauves-souris, Échap pour fermer. Un clic dans le terrain saute aussi
 - `Options.lua` : page d'options, bouton de la minimap, intégration au mode Édition.
 - `Social.lua` : records partagés avec la guilde et les amis, et classement.
 - `Game.lua` : le mini-jeu "Raptor Run". Son décor suit la zone de destination (forêt, désert, neige, jungle, peste), avec des obstacles propres à chaque décor. Sprites et décors : `tools/game_sprites.py`.
-- `Media/*.tga` : figurines en 128x128, dessinées par les scripts de `tools/` : `duo2.py` et `duo3.py` (paysan, voleur de bougie, mouton, mage et ses sorts, jambe), `kodo2.py`, et `characters_v2.py` pour les figurines redessinées d'après les modèles du jeu (Hemet, raptor, Lardeur, kobold, murloc aux jambes resserrées, Nat Pagle, dragonnet, sanglier, gobelin, réprouvé, tauren, gnome, péon, grunt, nain, ours, loup, Leeroy). `zones_a.py` et `zones_b.py` dessinent les 26 figurines des scènes de zone. `cutout.py` transforme une image quelconque en figurine de papier, et `plank.py` dessine la planche en bois.
+- `Media/*.tga` : figurines en 128x128, dessinées par les scripts de `tools/` : `duo2.py` et `duo3.py` (paysan, voleur de bougie, mouton, mage et ses sorts, jambe), `kodo2.py`, et `characters_v2.py` pour les figurines redessinées d'après les modèles du jeu (Hemet, raptor, Lardeur, kobold, murloc aux jambes resserrées, Nat Pagle, dragonnet, sanglier, gobelin, réprouvé, tauren, gnome, péon, grunt, nain, ours, loup, Leeroy). `zones_a.py`, `zones_b.py`, `zones_c.py`, `zones_d.py` et `zones_e.py` dessinent les figurines des scènes de zone, et `stick_reach.py` mesure la hauteur de chaque bâton (table `STICK_REACH` d'`Anim.lua`). `cutout.py` transforme une image quelconque en figurine de papier, et `plank.py` dessine la planche en bois.
 
 ## Scènes
 
@@ -55,7 +55,6 @@ Scènes de zone (clé pour `/flyidle test`) :
 | Terres foudroyées | un infernal de la Légion poursuit un garde | `infernal` |
 | Strangleronce | Mandokir sur son raptor (Zul'Gurub) | `mandokir` |
 | Maleterres de l'Ouest et de l'Est | deux goules poursuivent un paysan | `ghoul` |
-| Tarides | Mankrik demande si quelqu'un a vu sa femme | `mankrik` |
 | Mille Pointes | course du Mirage, gnome contre gobelin | `race` |
 | Cratère d'Un'Goro | un diablosaure chasse Hemet | `devilsaur` |
 | Orneval | une sentinelle poursuit un péon bûcheron | `sentinel` |
@@ -64,8 +63,45 @@ Scènes de zone (clé pour `/flyidle test`) :
 | Silithus | un silithide poursuit un druide | `silithid` |
 | Gangrebois | un satyre poursuit un furbolg | `satyr` |
 | Berceau-de-l'Hiver | un sabre-de-givre poursuit un gobelin de Long-Guet | `frostsaber` |
-| Teldrassil, Darnassus | deux araignées poursuivent un elfe | `spiders` |
-| Orgrimmar | un client furieux de l'hôtel des ventes poursuit un gobelin | `auction` |
+| Teldrassil, Darnassus | deux araignées poursuivent un druide, qui passe en forme de félin à mi-vol | `spiders` |
+| Les Carmines | un orc Rochenoire poursuit un garde | `blackrock` |
+| Bois de la Pénombre | un veilleur, torche en main, chasse une goule | `watchman` |
+| Hurlevent | un garde poursuit deux évadés de la Prison | `stockade` |
+| Dun Morogh, Forgefer | un mécanotrotteur détraqué et fumant poursuit son gnome | `mechastrider` |
+| Les Paluns | deux dragonnets noirs poursuivent un orc Gueule-de-dragon | `dragonmaw` |
+| Les Paluns | un rampant des marais poursuit un nain | `fencreeper` |
+| Contreforts de Hautebrande | un ours et une araignée poursuivent un voyageur | `hillsbrad` |
+| Montagnes d'Alterac | deux mages de Dalaran courent après un balai enchanté qui balaie | `broom` |
+| Tirisfal, Pins-Argentés, Fossoyeuse | deux worgens poursuivent un voyageur | `worgen` |
+| Les Hinterlands | un troll poursuit un nain | `vilebranch` |
+| Les Hinterlands | un dragon vert du Rêve d'émeraude poursuit un druide | `emerald` |
+| Steppes ardentes, Gorge des Vents brûlants | un nain Sombrefer poursuit un nain | `darkiron` |
+| Steppes ardentes, Gorge des Vents brûlants | Aile de mort poursuit un orc Rochenoire | `deathwing` |
+| Terres foudroyées | deux gangr'orcs et un infernal sortent de la Porte des Ténèbres et poursuivent un garde | `darkportal` |
+| Maleterres | Naxxramas plane au-dessus de son armée : une goule, un squelette et une abomination | `naxxramas` |
+| Maleterres | le baron Vaillefendre poursuit un croisé écarlate | `baron` |
+| Maleterres | Kel'Thuzad court après Mr. Bigglesworth, en sueur | `kelthuzad` |
+| Maleterres | un croisé de l'Aube d'argent chasse deux goules | `argent` |
+| Hautes-terres d'Arathi | un ogre et un orc poursuivent un soldat de Stromgarde | `arathi` |
+| Marais des Chagrins | un draconide du Temple englouti poursuit un Égaré | `sunken` |
+| Durotar | un péon en retard court après le zeppelin | `zeppelin` |
+| Orgrimmar | un troll Sombrelance poursuit un sanglier | `darkspear` |
+| Mulgore, Pitons-du-Tonnerre | un tauren court avec un grand totem | `totem` |
+| Désolace | un centaure poursuit un voyageur | `centaur` |
+| Tarides | Kraal de Tranchebauge : deux hurans poursuivent un péon | `kraul` |
+| Tarides | Souilles de Tranchebauge : un huran mort-vivant poursuit un huran | `downs` |
+| Tarides | Cavernes des Lamentations : deux druides du Croc poursuivent un voyageur et se changent en serpents en route | `fang` |
+| Marécage d'Âprefange | une araignée poursuit un voyageur (Nat Pagle et le voleur de poisson : scène `murloc`) | `marshspider` |
+| Orneval | un déchiqueteur de la Horde poursuit une sentinelle | `hordemecha` |
+| Les Serres-Rocheuses | un tauren poursuit un déchiqueteur | `stonetalon` |
+| Féralas | le roi Gordok poursuit un aventurier qui file avec le coffre du tribut | `gordok` |
+| Tanaris | Gahz'rilla poursuit deux trolls Furie-des-sables | `gahzrilla` |
+| Tanaris | un dragonnet de bronze et un chromatique poursuivent un gobelin (Grottes du temps) | `caverns` |
+| Berceau-de-l'Hiver | un furbolg Tombe-Hiver poursuit un gobelin | `winterfall` |
+| Azshara | un naga poursuit un gobelin | `naga` |
+| Reflet-de-Lune | un sélénien et un tréant suivent Cenarius | `cenarius` |
+| Reflet-de-Lune | deux tréants marchent derrière un druide | `treants` |
+| Rives claires | deux cavaliers font la course | `riders` |
 
 ## Options et fenêtres
 

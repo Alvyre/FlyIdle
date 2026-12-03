@@ -12,20 +12,6 @@ MET = (184, 188, 198, 255); GO = (214, 176, 60, 255); CL = (240, 232, 210, 255)
 ELF = (170, 150, 210, 255)
 
 
-def mankrik(d):
-    # Mankrik: orc in leather armor, pauldrons, lost look, arms raised (looking for his wife).
-    SK = (104, 140, 64, 255); LE = (110, 76, 46, 255)
-    run_legs(d, LE, LE, (60, 42, 28, 255), hip=84)
-    d.rounded_rectangle(box(40, 48, 78, 90), radius=6 * S, fill=LE, outline=O, width=S * 2)
-    d.rectangle(box(40, 76, 78, 82), fill=(60, 40, 26, 255))
-    d.line(s((44, 54), (30, 36)), fill=SK, width=S * 6)
-    d.line(s((76, 54), (90, 36)), fill=SK, width=S * 6)
-    d.ellipse(box(24, 28, 34, 38), fill=SK, outline=O, width=S); d.ellipse(box(86, 28, 96, 38), fill=SK, outline=O, width=S)
-    for x0 in (34, 64):
-        d.chord(box(x0, 42, x0 + 22, 62), 180, 360, fill=(90, 90, 96, 255), outline=O, width=S * 2)
-    orc_head(d, 62, 32, SK, hair=(30, 26, 24, 255))
-
-
 def quilboar(d):
     # Razormane quilboar: boar-man, bristles on the back, tusks, spear.
     FUR = (130, 90, 60, 255); DK = (80, 54, 36, 255); PINK = (214, 150, 140, 255)
@@ -252,7 +238,7 @@ def spider(d):
         d.ellipse(box(x, y, x + 4, y + 4), fill=(230, 40, 30, 255))
 
 
-FIGURES = {"mankrik": mankrik, "quilboar": quilboar, "gnomecar": gnomecar, "goblincar": goblincar,
+FIGURES = {"quilboar": quilboar, "gnomecar": gnomecar, "goblincar": goblincar,
            "devilsaur": devilsaur, "sentinel": sentinel, "druid": druid, "shredder": shredder,
            "silithid": silithid, "satyr": satyr, "furbolg": furbolg, "frostsaber": frostsaber, "spider": spider}
 

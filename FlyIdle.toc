@@ -6,7 +6,7 @@
 ## Notes-esES: Un temporizador de vuelo en teatro de papel y minijuegos para los vuelos.
 ## Notes-esMX: Un temporizador de vuelo en teatro de papel y minijuegos para los vuelos.
 ## Author: Romain
-## Version: 0.1.0
+## Version: 0.2.0
 ## SavedVariables: FlyIdleDB
 ## X-License: GPL-3.0-or-later
 ## IconTexture: Interface\Icons\Ability_Mount_Raptor
